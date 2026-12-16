@@ -2,16 +2,16 @@ import [mixcolumn]
 import [balsa.sim.string]
 
 procedure balsa is
-   channel inp, outp : 32 bits
+   channel inp, outp : array 4 of byte
 begin
    mixcolumn(inp, outp) ||
    -- TODO: one vector is maybe too little?
-   inp <- 0x305dbfd4 ||
+   inp <- {219, 19, 83, 69} ||
    select outp then
-      if outp = 0xe5816604 then
+      if (outp as 32 bits) = 0xbca14d8e then
          print "TEST PASSED"
       else
-         print "0x",NumberToString(32 bits, outp, 16, 0, 1);
+         print "unexpected MixColumn output: ", (outp as 32 bits);
          print "TEST FAILED"
       end
    end

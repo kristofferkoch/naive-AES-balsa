@@ -1,17 +1,10 @@
 #!/bin/sh
-##
-## run-tests.sh
-## 
-## Made by Kristoffer Ellersgaard Koch
-## Login   <koch@i7>
-## 
-## Started on  Thu Oct  1 14:29:00 2009 Kristoffer Ellersgaard Koch
-## Last update Thu Oct  1 14:29:00 2009 Kristoffer Ellersgaard Koch
-##
+set -eu
 
-((make || true) && \
- (breeze-sim test-inv4 | grep "TEST PASSED") &&
- (breeze-sim test-mixcolumn | grep "TEST PASSED") &&
- (breeze-sim test-mul4 | grep "TEST PASSED") &&
- (breeze-sim test-sbox | grep "TEST PASSED")
-) || exit 1
+make
+
+for test in test-inv4 test-mixcolumn test-mul4 test-sbox
+do
+	balsa-c -b -I . "$test"
+	breeze-sim "$test" | grep "TEST PASSED"
+done
